@@ -11,7 +11,7 @@ interface ProductCardProps {
     label?: string;
   };
   badge?: string;
-  variant?: 'grid' | 'compact';
+  variant?: 'grid' | 'compact' | 'cell' | 'compact-cell';
   onAddToCart?: (product: ProductItem) => void;
   onToggleWishlist?: (product: ProductItem) => void;
   isWishlisted?: boolean;
@@ -46,9 +46,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   const outOfStock = product.stock <= 0;
 
-  if (variant === 'compact') {
+  if (variant === 'compact' || variant === 'compact-cell') {
+    const isMatrixCell = variant === 'compact-cell';
     return (
-      <article className="bg-white border border-slate-200 rounded-lg p-3.5 flex items-center gap-3.5 hover:border-red-300 hover:shadow-sm transition-[border-color,box-shadow] duration-150">
+      <article
+        className={
+          isMatrixCell
+            ? 'bg-white border-r border-b border-slate-200 p-4 flex items-center gap-3.5 hover:bg-slate-50/70 transition-colors'
+            : 'bg-white border border-slate-200 rounded-lg p-3.5 flex items-center gap-3.5 hover:border-red-300 hover:shadow-sm transition-[border-color,box-shadow] duration-150'
+        }
+      >
         <Link
           to={`/products/${productId}`}
           className="relative w-24 h-24 shrink-0 rounded-md bg-slate-50 border border-slate-100 overflow-hidden flex items-center justify-center"
@@ -114,12 +121,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     );
   }
 
+  const isCell = variant === 'cell';
+
   return (
-    <article className="group bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col hover:border-red-300 hover:shadow-md transition-[border-color,box-shadow] duration-150">
+    <article
+      className={
+        isCell
+          ? 'group bg-white border-r border-b border-slate-200 overflow-hidden flex flex-col hover:bg-slate-50/60 transition-colors'
+          : 'group bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col hover:border-red-300 hover:shadow-md transition-[border-color,box-shadow] duration-150'
+      }
+    >
       {/* Image */}
       <Link
         to={`/products/${productId}`}
-        className="relative block aspect-[4/3] bg-slate-50 overflow-hidden border-b border-slate-100"
+        className={`relative block aspect-[4/3] overflow-hidden ${
+          isCell ? 'bg-white' : 'bg-slate-50 border-b border-slate-100'
+        }`}
       >
         {primaryImage ? (
           <img
@@ -223,25 +240,47 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         {/* Price & Cart Button */}
-        <div className="pt-3 mt-1 border-t border-slate-100 flex items-center justify-between gap-2">
-          <div className="text-base font-bold text-slate-900 tabular-nums">
-            {formatLKR(product.priceInCents)}
-          </div>
+        {isCell ? (
+          <div className="pt-3 mt-1 border-t border-slate-100 flex flex-col gap-2.5">
+            <div className="text-base font-bold text-slate-900 tabular-nums">
+              {formatLKR(product.priceInCents)}
+            </div>
 
-          {onAddToCart && (
-            <button
-              type="button"
-              disabled={outOfStock}
-              onClick={() => onAddToCart(product)}
-              aria-label="Add to Shopping Cart"
-              title="Add to Shopping Cart"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#E11D30] hover:bg-[#BE123C] active:bg-[#9F1239] disabled:bg-slate-200 disabled:text-slate-600 text-white text-xs font-medium transition-colors shrink-0"
-            >
-              <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Add</span>
-            </button>
-          )}
-        </div>
+            {onAddToCart && (
+              <button
+                type="button"
+                disabled={outOfStock}
+                onClick={() => onAddToCart(product)}
+                aria-label="Add to Shopping Cart"
+                title="Add to Shopping Cart"
+                className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-full border border-slate-300 bg-white hover:bg-[#E11D30] hover:border-[#E11D30] hover:text-white active:bg-[#BE123C] disabled:bg-slate-100 disabled:text-slate-500 disabled:border-slate-200 text-slate-800 text-xs font-semibold uppercase tracking-wide transition-colors"
+              >
+                <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{outOfStock ? 'Out of stock' : 'Add to Cart'}</span>
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="pt-3 mt-1 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div className="text-base font-bold text-slate-900 tabular-nums">
+              {formatLKR(product.priceInCents)}
+            </div>
+
+            {onAddToCart && (
+              <button
+                type="button"
+                disabled={outOfStock}
+                onClick={() => onAddToCart(product)}
+                aria-label="Add to Shopping Cart"
+                title="Add to Shopping Cart"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#E11D30] hover:bg-[#BE123C] active:bg-[#9F1239] disabled:bg-slate-200 disabled:text-slate-600 text-white text-xs font-medium transition-colors shrink-0"
+              >
+                <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Add</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

@@ -5,25 +5,20 @@ import { Wrench } from 'lucide-react';
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#0B121F] text-slate-300 mt-auto">
-      {/* Racing Crimson Merchant CTA Strip */}
+      {/* Racing Crimson Centered Pre-Footer Merchant Band */}
       <div className="bg-[#BE123C] text-white border-b border-[#9F1239]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <span className="w-10 h-10 rounded-lg bg-[#9F1239] border border-[#E11D30] text-amber-300 flex items-center justify-center shrink-0">
-              <Wrench className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="text-base font-bold tracking-tight">
-                Supply Auto Parts Across Sri Lanka
-              </h2>
-              <p className="text-xs sm:text-sm text-rose-100 mt-0.5">
-                Register your physical shop or online store and manage inventory and district delivery rates.
-              </p>
-            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col items-center text-center gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight">
+              Supply Auto Parts Across Sri Lanka
+            </h2>
+            <p className="text-xs sm:text-sm text-rose-100">
+              Register your physical shop or online store and manage inventory and district delivery rates.
+            </p>
           </div>
           <Link
             to="/seller/register"
-            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#0B121F] hover:bg-slate-900 text-white text-sm font-semibold transition-colors shrink-0 border border-slate-700"
+            className="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#0B121F] hover:bg-slate-900 text-white text-sm font-semibold transition-colors border border-slate-700"
           >
             Start Selling on AutoDock
           </Link>
