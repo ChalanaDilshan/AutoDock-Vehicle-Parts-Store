@@ -50,6 +50,12 @@ vi.mock('../../src/modules/customer-experience/api/customerExperienceApi.js', ()
       ],
     }),
   },
+  cartApi: {
+    get: vi.fn().mockResolvedValue({
+      success: true,
+      data: { items: [] },
+    }),
+  },
 }));
 
 describe('Extracted Header, Footer & Layout Components', () => {
@@ -99,6 +105,27 @@ describe('Extracted Header, Footer & Layout Components', () => {
 
       const searchInput = screen.getByLabelText('Search parts') as HTMLInputElement;
       fireEvent.change(searchInput, { target: { value: 'Brake Pad' } });
+      fireEvent.submit(searchInput.closest('form')!);
+
+      expect(screen.getByTestId('products-route')).toBeDefined();
+    });
+
+    it('submits desktop search with selected category parameter', async () => {
+      render(
+        <MemoryRouter initialEntries={['/']}>
+          <Header />
+          <Routes>
+            <Route path="/" element={<div>Home</div>} />
+            <Route path="/products" element={<div data-testid="products-route">Products Page</div>} />
+          </Routes>
+        </MemoryRouter>
+      );
+
+      const categorySelect = await screen.findByLabelText('Search category');
+      fireEvent.change(categorySelect, { target: { value: 'brake-pads' } });
+
+      const searchInput = screen.getByLabelText('Search parts') as HTMLInputElement;
+      fireEvent.change(searchInput, { target: { value: 'Ceramic' } });
       fireEvent.submit(searchInput.closest('form')!);
 
       expect(screen.getByTestId('products-route')).toBeDefined();
@@ -182,7 +209,7 @@ describe('Extracted Header, Footer & Layout Components', () => {
 
       await waitFor(() => {
         expect(screen.getByText('Featured Products')).toBeDefined();
-        expect(screen.getByText('Brake Pads')).toBeDefined();
+        expect(screen.getByRole('link', { name: 'Brake Pads' })).toBeDefined();
         expect(screen.getByText('Ceramic Brake Pad Set')).toBeDefined();
       });
     });
@@ -215,6 +242,7 @@ describe('Extracted Header, Footer & Layout Components', () => {
       expect(screen.getByText('Track Orders')).toBeDefined();
       expect(screen.getByText('Privacy Policy')).toBeDefined();
       expect(screen.getByText('Sell on AutoDock')).toBeDefined();
+      expect(screen.getByText('Start Selling on AutoDock')).toBeDefined();
       expect(screen.getByText('Cash on Delivery')).toBeDefined();
       expect(screen.getByText('Bank Deposit')).toBeDefined();
       expect(screen.getByText('Cards')).toBeDefined();

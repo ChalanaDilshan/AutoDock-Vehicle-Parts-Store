@@ -103,7 +103,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 disabled={outOfStock}
                 onClick={() => onAddToCart(product)}
                 aria-label={`Add to Cart: ${productName}`}
-                className="min-h-[44px] px-2 inline-flex items-center text-xs font-semibold text-[#E11D30] hover:text-[#BE123C] underline underline-offset-2 disabled:text-slate-500 disabled:no-underline shrink-0"
+                className="min-h-[44px] px-2 inline-flex items-center text-xs font-semibold text-[#BE123C] hover:text-[#9F1239] underline underline-offset-2 disabled:text-slate-500 disabled:no-underline shrink-0"
               >
                 {outOfStock ? 'Out of stock' : 'Add to Cart'}
               </button>
@@ -115,7 +115,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   }
 
   return (
-    <article className="bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col hover:border-slate-300 hover:shadow-sm transition-[border-color,box-shadow] duration-150">
+    <article className="group bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col hover:border-red-300 hover:shadow-md transition-[border-color,box-shadow] duration-150">
       {/* Image */}
       <Link
         to={`/products/${productId}`}
@@ -127,7 +127,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             alt={productName}
             width={400}
             height={300}
-            className="w-full h-full object-contain p-2"
+            className="w-full h-full object-contain p-3 transition-transform duration-200 group-hover:scale-[1.03]"
             loading="lazy"
           />
         ) : (
@@ -146,7 +146,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {conditionLabel}
           </span>
           {product.isUniversalFit && !fitmentBadge && (
-            <span className="px-2 py-0.5 text-xs font-medium rounded bg-red-50 text-[#E11D30] border border-red-200">
+            <span className="px-2 py-0.5 text-xs font-medium rounded bg-rose-50 text-[#BE123C] border border-rose-200">
               Universal Fit
             </span>
           )}
@@ -177,7 +177,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Body */}
       <div className="p-4 flex-1 flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
-          <span className="truncate font-medium text-slate-700">
+          <span className="truncate font-semibold text-[#BE123C]">
             {brandName || 'OEM / Aftermarket'}
           </span>
           <span className="font-mono shrink-0">{product.sku}</span>
@@ -185,7 +185,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         <Link
           to={`/products/${productId}`}
-          className="text-sm font-semibold text-slate-900 hover:text-[#E11D30] transition-colors line-clamp-2 leading-snug"
+          className="text-sm font-semibold text-slate-900 hover:text-[#BE123C] transition-colors line-clamp-2 min-h-[2.5rem] leading-snug"
         >
           {productName}
         </Link>
