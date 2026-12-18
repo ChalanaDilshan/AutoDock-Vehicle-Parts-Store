@@ -182,6 +182,17 @@ describe('MOD-02 Product Browsing & Details Frontend Tests', () => {
     // Verified review
     expect(screen.getByText('Fitted perfectly on my 2018 Corolla. Excellent braking response.')).toBeDefined();
     expect(screen.getByText('Verified Purchase')).toBeDefined();
+
+    // Related products heading matching template layout
+    expect(screen.getByText('Other Products In The Same Category')).toBeDefined();
+    expect(screen.getByText('Universal Oil Filter Wrench')).toBeDefined();
+
+    // Switch product tabs
+    fireEvent.click(screen.getByRole('tab', { name: 'Delivery & Payment' }));
+    expect(screen.getByText('Multi-Seller Orders & Delivery Fees')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Vehicle Fitment' }));
+    expect(screen.getByText('Verify Vehicle Compatibility')).toBeDefined();
   });
 
   it('Redirects guest Add to Cart click on ProductListingPage to /login with encoded ?next= query', async () => {
