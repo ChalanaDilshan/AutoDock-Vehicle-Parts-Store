@@ -23,6 +23,7 @@ export const SpecsTable: React.FC<SpecsTableProps> = ({ product }) => {
     { label: 'Manufacturer / Brand', value: brandName },
     { label: 'Part Category', value: categoryName },
     { label: 'Condition', value: product.condition },
+    { label: 'Seller Store', value: product.storeName },
     {
       label: 'Warranty',
       value: product.warrantyMonths ? `${product.warrantyMonths} months` : undefined,
@@ -40,9 +41,9 @@ export const SpecsTable: React.FC<SpecsTableProps> = ({ product }) => {
   return (
     <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
       <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50">
-        <h2 className="text-sm font-semibold text-slate-900">
+        <h3 className="text-sm font-semibold text-slate-900">
           Technical Specifications
-        </h2>
+        </h3>
       </div>
       <dl className="divide-y divide-slate-200 text-sm">
         {allSpecs.map((spec) => (
@@ -50,7 +51,7 @@ export const SpecsTable: React.FC<SpecsTableProps> = ({ product }) => {
             key={spec.label}
             className="grid grid-cols-1 sm:grid-cols-3 gap-1 px-5 py-3"
           >
-            <dt className="text-slate-500 font-medium">{spec.label}</dt>
+            <dt className="text-slate-600 font-medium">{spec.label}</dt>
             <dd className="sm:col-span-2 text-slate-900 font-medium break-words">
               {spec.value}
             </dd>
